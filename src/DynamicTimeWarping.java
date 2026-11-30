@@ -4,6 +4,7 @@ import java.util.Collections;
 public class DynamicTimeWarping {
     private double[] referenceSequence;
     private double[] performanceSequence;
+    private double[][] costMatrix;
 
     public DynamicTimeWarping(double[] referenceSequence, double[] performanceSequence) {
         if(referenceSequence == null || performanceSequence == null) {
@@ -15,7 +16,7 @@ public class DynamicTimeWarping {
         }
         for(double value : referenceSequence) {
             if(!Double.isFinite(value)) {
-                throw new IllegalArgumentException("Reference sequence contains a invalid nu,ber.");
+                throw new IllegalArgumentException("Reference sequence contains an invalid number.");
             }
         }
         for (double value : performanceSequence){
@@ -55,14 +56,20 @@ public class DynamicTimeWarping {
         }
         return costMatrix;
     }
+    private double[][] getCostMatrix() {
+        if (costMatrix == null) {
+            costMatrix = buildCostMatrix();
+        }
+        return costMatrix;
+    }
     public double calculateDTWDistance() {
-        double[][] costMatrix = buildCostMatrix();
-        return costMatrix[referenceSequence.length][performanceSequence.length];
+        double[][] matrix = getCostMatrix();
+        return matrix[referenceSequence.length][performanceSequence.length];
     }
 
     public ArrayList<int[]> getAlignmentPath() {
 
-        double[][] costMatrix = buildCostMatrix();
+        double[][] costMatrix = getCostMatrix();
 
         ArrayList<int[]> path = new ArrayList<>();
 
