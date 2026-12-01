@@ -98,4 +98,19 @@ public class DynamicTimeWarping {
 
         return path;
     }
+    public double calculateNormalizedDistance(){
+        int pathLength = getAlignmentPath().size();
+
+        return calculateDTWDistance() / pathLength;
+    }
+    public double calculateMaximumDeviation() {
+        double maximumDeviation = 0;
+        for(int[] pair : getAlignmentPath()) {
+            double deviation = calculateDistance(referenceSequence[pair[0]], performanceSequence[pair[1]]);
+            if(deviation > maximumDeviation) {
+                maximumDeviation = deviation;
+            }
+        }
+        return maximumDeviation;
+    }
 }
